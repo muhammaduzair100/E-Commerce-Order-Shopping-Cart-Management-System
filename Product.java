@@ -32,10 +32,6 @@ public class Product {
     }
 
     // Setter methods
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public void setName(String name) {
         this.name = name;
     }
@@ -49,11 +45,22 @@ public class Product {
     }
 
     public void displayProduct() {
-        System.out.println("\n------------------");
+        System.out.println("\n>> Product Details <<");
+        System.out.println("---------------------");
         System.out.println("Product ID: " + id);
         System.out.println("Product Name: " + name);
         System.out.println("Product Price: " + price);
         System.out.println("Available Stock: " + stock);
-        System.out.println("------------------\n");
+        System.out.println("---------------------\n");
+    }
+
+    public static void displayTableHeader() {
+        System.out.println("-------------------------------------------------------------");
+        System.out.printf("%-10s %-20s %-12s %-10s%n", "ID", "Product Name", "Price", "Stock");
+        System.out.println("-------------------------------------------------------------");
+    }
+
+    public void displayProductRow() {
+        System.out.printf("%-10d %-20s %-12.2f %-10d%n", id, name, price, stock);
     }
 }

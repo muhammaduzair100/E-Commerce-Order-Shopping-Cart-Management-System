@@ -1,8 +1,17 @@
 public class ProductBST {
     private ProductNode root;
 
-    public void insert(Product product) {
+    public boolean isEmpty() {
+        return root == null;
+    }
+
+    public boolean insert(Product product) {
+        // If product already exist
+        if (search(product.getId()) != null) {
+            return false;
+        }
         root = insertRecursive(root, product);
+        return true;
     }
 
     private ProductNode insertRecursive(ProductNode current, Product product) {
@@ -15,12 +24,8 @@ public class ProductBST {
             current.left = insertRecursive(current.left, product);
         }
 
-        else if (product.getId() > current.data.getId()) {
-            current.right = insertRecursive(current.right, product);
-        }
-
         else {
-            System.out.println("Product ID already exists!");
+            current.right = insertRecursive(current.right, product);
         }
 
         return current;
@@ -48,31 +53,73 @@ public class ProductBST {
         }
     }
 
-    public boolean updateName(int id, String name) {
-        Product p = search(id);
-        if (p != null) {
-            p.setName(name);
-            return true;
-        }
-        return false;
-    }
-    public boolean updatePrice(int id, double price) {
-        Product p = search(id);
-        if (p != null) {
-            p.setPrice(price);
-            return true;
-        }
-        return false;
-    }
-    public boolean updateStock(int id, int stock) {
-        Product p = search(id);
-        if (p != null) {
-            p.setStock(stock);
-            return true;
-        }
-        return false;
+    public void inOrder() {
+    if (root == null) {
+        System.out.println("No products available!");
+        return;
     }
 
+    inOrderRecursive(root);
+    System.out.println("-------------------------------------------------------------");
+}
+
+    private void inOrderRecursive(ProductNode n) {
+        if (n == null) {
+            return;
+        }
+
+        inOrderRecursive(n.left);
+        n.data.displayProductRow();
+        inOrderRecursive(n.right);
+    }
+
+    public boolean delete(int id) {
+        if (search(id) == null) {
+            return false;
+        }
+
+        root = deleteRecursive(root, id);
+        return true;
+    }
+
+    private ProductNode deleteRecursive(ProductNode current, int id) {
+        if (current == null) {
+            return null;
+        }
+
+        if (id < current.data.getId()) {
+            current.left = deleteRecursive(current.left, id);
+        }
+
+        else if (id > current.data.getId()) {
+            current.right = deleteRecursive(current.right, id);
+        }
+
+        else {
+            // Zero child 
+            if (current.left == null && current.right == null) {
+                return null;
+            }
+
+            else if (current.left == null) {
+                return current.right;
+            }
+
+            else if(current.right == null) {
+                return current.left;
+            }
+
+            else {
+                ProductNode successor = current.right;
+                while (successor.left != null) {
+                    successor = successor.left;
+                }
+                current.data = successor.data;
+                current.right = deleteRecursive(current.right, successor.data.getId());
+            }
+        }
+        return current;
+    }
 
 }
 
